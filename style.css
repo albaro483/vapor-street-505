@@ -176,3 +176,29 @@ footer span {
         min-height: 70vh;
     }
 }
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: #d4af57;
+    text-decoration: none;
+}
+
+.crown {
+    font-size: 35px;
+    line-height: 1;
+    color: #d4af57;
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.brand-name strong {
+    color: #ffffff;
+}
+
