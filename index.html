@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -142,6 +141,82 @@
       line-height: 1.8;
     }
 
+    /* CATÁLOGO */
+    .catalog {
+      background: #0b0b0b;
+      border-top: 1px solid #302719;
+    }
+
+    .grid-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      margin-top: 40px;
+    }
+
+    .tarjeta {
+      background: #151515;
+      border: 1px solid #302719;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: .3s;
+    }
+
+    .tarjeta:hover {
+      border-color: #d6b36a;
+      transform: translateY(-4px);
+    }
+
+    .tarjeta img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border: 1px solid #262015;
+      margin-bottom: 16px;
+      background: #0d0d0d;
+    }
+
+    .tarjeta small {
+      color: #c9a45c;
+      letter-spacing: 2px;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .tarjeta h3 {
+      color: #fff;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .precio {
+      color: #d6b36a;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: auto;
+      margin-bottom: 16px;
+    }
+
+    .btn-pedir {
+      display: inline-block;
+      width: 100%;
+      padding: 12px 16px;
+      background: #c9a45c;
+      color: #080808;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 12px;
+      letter-spacing: 1px;
+      transition: .3s;
+    }
+
+    .btn-pedir:hover {
+      background: #e2c27e;
+    }
+
     .identity {
       background: #101010;
     }
@@ -213,6 +288,7 @@
 
     <nav>
       <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Catálogo</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#identidad">Identidad</a>
       <a href="#contacto">Contacto</a>
@@ -232,9 +308,23 @@
         una forma distinta de expresar el estilo.
       </p>
 
-      <a href="#nosotros" class="gold-button">
-        CONÓCENOS
+      <a href="#catalogo" class="gold-button">
+        VER CATÁLOGO
       </a>
+    </section>
+
+    <section class="catalog" id="catalogo">
+      <p class="subtitle">DISPONIBLES</p>
+
+      <h2>Nuestro <span>catálogo</span></h2>
+
+      <div class="gold-line"></div>
+
+      <p class="section-text">
+        Elige tu sabor favorito y pídelo directo por WhatsApp.
+      </p>
+
+      <div id="catalogo-grid" class="grid-productos"></div>
     </section>
 
     <section id="nosotros">
@@ -308,6 +398,55 @@
     <p>IDENTIDAD · ESTILO · VISIÓN</p>
     <p>© 2026 Vapor Street 505. Todos los derechos reservados.</p>
   </footer>
+
+  <script>
+    const telefonoWhatsApp = "50584522151";
+
+    const productos = [
+      // HQD (C$ 750)
+      { nombre: "HQD - Black Dragon", puffs: "9,000 Puffs", precio: "C$ 750", imagen: "img/IMG_0299.jpeg" },
+      { nombre: "HQD - Kiwi Strawberry", puffs: "9,000 Puffs", precio: "C$ 750", imagen: "img/IMG_0300.jpeg" },
+      { nombre: "HQD - Pink Candy", puffs: "9,000 Puffs", precio: "C$ 750", imagen: "img/IMG_0301.jpeg" },
+      { nombre: "HQD - Beach Day", puffs: "9,000 Puffs", precio: "C$ 750", imagen: "img/IMG_0302.jpeg" },
+
+      // WAKA SMASH (C$ 600)
+      { nombre: "Waka Smash - Banana Coconut", puffs: "6,000 Puffs", precio: "C$ 600", imagen: "img/IMG_0303.jpeg" },
+      { nombre: "Waka Smash - Strawberry Grape", puffs: "6,000 Puffs", precio: "C$ 600", imagen: "img/IMG_0304.jpeg" },
+
+      // AIR (C$ 600)
+      { nombre: "Air - Mint Green", puffs: "6,000 Puffs", precio: "C$ 600", imagen: "img/IMG_0305.jpeg" },
+      { nombre: "Air - Strawberry Kiwi", puffs: "6,000 Puffs", precio: "C$ 600", imagen: "img/IMG_0306.jpeg" },
+      { nombre: "Air - Frosted Berry", puffs: "6,000 Puffs", precio: "C$ 600", imagen: "img/IMG_0307.jpeg" },
+      { nombre: "Air - Watermelon Mint", puffs: "6,000 Puffs", precio: "C$ 600", imagen: "img/IMG_0308.jpeg" },
+      { nombre: "Air - White Gummy", puffs: "6,000 Puffs", precio: "C$ 600", imagen: "img/IMG_0309.jpeg" },
+      { nombre: "Air - Blueberry Lemonade", puffs: "6,000 Puffs", precio: "C$ 600", imagen: "img/IMG_0310.jpeg" },
+
+      // ELFBAR BC5000 (C$ 500)
+      { nombre: "Elf Bar BC5000 - Green Apple", puffs: "5,000 Puffs", precio: "C$ 500", imagen: "img/IMG_0311.jpeg" },
+      { nombre: "Elf Bar BC5000 - Mandarin Lime", puffs: "5,000 Puffs", precio: "C$ 500", imagen: "img/IMG_0312.jpeg" },
+      { nombre: "Elf Bar BC5000 - Summer Peach Ice", puffs: "5,000 Puffs", precio: "C$ 500", imagen: "img/IMG_0313.jpeg" }
+    ];
+
+    const contenedor = document.getElementById("catalogo-grid");
+
+    productos.forEach((vape) => {
+      const mensaje = encodeURIComponent(`Hola Vapor Street 505, me interesa pedir el ${vape.nombre} (${vape.precio})`);
+      const linkWhatsApp = `https://wa.me/${telefonoWhatsApp}?text=${mensaje}`;
+
+      const tarjeta = document.createElement("div");
+      tarjeta.classList.add("tarjeta");
+      tarjeta.innerHTML = `
+        <img src="${vape.imagen}" alt="${vape.nombre}">
+        <small>${vape.puffs}</small>
+        <h3>${vape.nombre}</h3>
+        <div class="precio">${vape.precio}</div>
+        <a href="${linkWhatsApp}" target="_blank" rel="noopener noreferrer" class="btn-pedir">
+          Pedir por WhatsApp
+        </a>
+      `;
+      contenedor.appendChild(tarjeta);
+    });
+  </script>
 
 </body>
 </html>
