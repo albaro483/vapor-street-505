@@ -13,11 +13,14 @@ body {
     background: #080808;
     color: #fff;
     font-family: Arial, sans-serif;
+    min-height: 100vh;
 }
+
+/* ENCABEZADO */
 
 header {
     width: 100%;
-    min-height: 85px;
+    min-height: 100px;
     padding: 20px 8%;
     display: flex;
     align-items: center;
@@ -26,19 +29,35 @@ header {
     border-bottom: 1px solid #302512;
 }
 
+/* LOGO Y CORONA */
+
 .logo {
-    color: #d4af57;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
     text-decoration: none;
-    font-size: 19px;
+}
+
+.logo .crown {
+    display: block;
+    color: #d4af57;
+    font-size: 38px;
+    line-height: 1;
+}
+
+.logo .brand-name {
+    color: #d4af57;
+    font-size: 17px;
     font-weight: bold;
     letter-spacing: 2px;
 }
 
-.logo span,
-h1 span,
-h2 span {
-    color: #d4af57;
+.logo .brand-name strong {
+    color: #fff;
 }
+
+/* NAVEGACIÓN */
 
 nav {
     display: flex;
@@ -56,6 +75,8 @@ nav a:hover {
     color: #d4af57;
 }
 
+/* PORTADA */
+
 .hero {
     min-height: 75vh;
     display: flex;
@@ -63,7 +84,11 @@ nav a:hover {
     align-items: center;
     text-align: center;
     padding: 80px 20px;
-    background: radial-gradient(ellipse at center, #211b10 0%, #080808 70%);
+    background: radial-gradient(
+        ellipse at center,
+        #211b10 0%,
+        #080808 70%
+    );
 }
 
 .hero-content {
@@ -81,6 +106,11 @@ h1 {
     font-size: clamp(42px, 8vw, 85px);
     line-height: 1.1;
     letter-spacing: 5px;
+}
+
+h1 span,
+h2 span {
+    color: #d4af57;
 }
 
 .gold-line {
@@ -113,6 +143,8 @@ h1 {
     color: #080808;
 }
 
+/* IDENTIDAD Y CONTACTO */
+
 .about,
 .contact {
     max-width: 850px;
@@ -138,6 +170,8 @@ h2 {
     border-top: 1px solid #302512;
 }
 
+/* PIE DE PÁGINA */
+
 footer {
     padding: 35px 20px;
     text-align: center;
@@ -156,6 +190,8 @@ footer span {
     font-size: 10px;
     letter-spacing: 3px;
 }
+
+/* ADAPTACIÓN A CELULARES */
 
 @media (max-width: 600px) {
     header {
@@ -176,29 +212,3 @@ footer span {
         min-height: 70vh;
     }
 }
-
-.logo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    color: #d4af57;
-    text-decoration: none;
-}
-
-.crown {
-    font-size: 35px;
-    line-height: 1;
-    color: #d4af57;
-}
-
-.brand-name {
-    font-size: 17px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.brand-name strong {
-    color: #ffffff;
-}
-
