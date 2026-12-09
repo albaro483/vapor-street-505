@@ -29,8 +29,6 @@ header {
     border-bottom: 1px solid #302512;
 }
 
-/* LOGO Y CORONA */
-
 .logo {
     display: flex;
     flex-direction: column;
@@ -40,7 +38,6 @@ header {
 }
 
 .logo .crown {
-    display: block;
     color: #d4af57;
     font-size: 38px;
     line-height: 1;
@@ -56,8 +53,6 @@ header {
 .logo .brand-name strong {
     color: #fff;
 }
-
-/* NAVEGACIÓN */
 
 nav {
     display: flex;
@@ -75,37 +70,60 @@ nav a:hover {
     color: #d4af57;
 }
 
-/* PORTADA */
+/* PORTADA PREMIUM */
 
 .hero {
-    min-height: 75vh;
+    min-height: 78vh;
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 80px 20px;
-    background: radial-gradient(
-        ellipse at center,
-        #211b10 0%,
-        #080808 70%
-    );
+    padding: 90px 20px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(190, 145, 55, 0.16) 0%,
+            rgba(70, 50, 20, 0.08) 35%,
+            transparent 70%
+        ),
+        linear-gradient(180deg, #0b0b0b, #080808);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgba(212, 175, 87, 0.12);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow:
+        0 0 70px rgba(212, 175, 87, 0.08),
+        inset 0 0 70px rgba(212, 175, 87, 0.04);
 }
 
 .hero-content {
     max-width: 750px;
+    position: relative;
+    z-index: 1;
 }
 
 .subtitle {
     color: #c5a45b;
     font-size: 11px;
     letter-spacing: 4px;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
 }
 
 h1 {
     font-size: clamp(42px, 8vw, 85px);
     line-height: 1.1;
     letter-spacing: 5px;
+    text-shadow: 0 0 35px rgba(212, 175, 87, 0.12);
 }
 
 h1 span,
@@ -114,22 +132,22 @@ h2 span {
 }
 
 .gold-line {
-    width: 75px;
+    width: 90px;
     height: 2px;
-    background: #d4af57;
-    margin: 30px auto;
+    background: linear-gradient(90deg, transparent, #d4af57, transparent);
+    margin: 32px auto;
 }
 
 .description {
     color: #aaa;
     font-size: 16px;
     line-height: 1.8;
-    margin-bottom: 35px;
+    margin-bottom: 38px;
 }
 
 .gold-button {
     display: inline-block;
-    padding: 15px 30px;
+    padding: 15px 32px;
     border: 1px solid #d4af57;
     color: #d4af57;
     text-decoration: none;
@@ -141,6 +159,7 @@ h2 span {
 .gold-button:hover {
     background: #d4af57;
     color: #080808;
+    box-shadow: 0 0 25px rgba(212, 175, 87, 0.2);
 }
 
 /* IDENTIDAD Y CONTACTO */
@@ -191,7 +210,7 @@ footer span {
     letter-spacing: 3px;
 }
 
-/* ADAPTACIÓN A CELULARES */
+/* CELULARES */
 
 @media (max-width: 600px) {
     header {
@@ -210,5 +229,14 @@ footer span {
 
     .hero {
         min-height: 70vh;
+    }
+
+    .hero::before {
+        width: 260px;
+        height: 260px;
+    }
+
+    h1 {
+        letter-spacing: 3px;
     }
 }
