@@ -1,0 +1,37 @@
+
+// Navegación suave
+document.querySelectorAll('nav a, .logo, .gold-button').forEach(link => {
+    link.addEventListener('click', function(event) {
+        const target = this.getAttribute('href');
+
+        if (target && target.startsWith('#')) {
+            const section = document.querySelector(target);
+
+            if (section) {
+                event.preventDefault();
+
+                section.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+    });
+});
+
+// Efecto de aparición de las secciones
+const sections = document.querySelectorAll('.section');
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+sections.forEach(section => {
+    observer.observe(section);
+});
