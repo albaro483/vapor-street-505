@@ -2,124 +2,312 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080808">
-    <meta name="description" content="Vapor Street 505: identidad, estilo y visión.">
-    <title>Vapor Street 505 | Identidad Premium</title>
-    <link rel="stylesheet" href="./style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Vapor Street 505 | Identidad, estilo y visión.">
+  <title>Vapor Street 505 | Identidad Premium</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #080808;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #302719;
+      position: sticky;
+      top: 0;
+      background: #080808;
+      z-index: 10;
+    }
+
+    .logo {
+      color: #d6b36a;
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    nav a:hover {
+      color: #d6b36a;
+    }
+
+    .hero {
+      min-height: 570px;
+      padding: 100px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.9)),
+        radial-gradient(circle, #49391e, #080808 70%);
+    }
+
+    .hero small {
+      color: #d6b36a;
+      letter-spacing: 5px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 72px);
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span,
+    h2 span {
+      color: #d6b36a;
+    }
+
+    .hero p {
+      color: #ccc;
+      max-width: 560px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .gold-button {
+      display: inline-block;
+      padding: 14px 28px;
+      background: #c9a45c;
+      color: #080808;
+      text-decoration: none;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: .3s;
+    }
+
+    .gold-button:hover {
+      background: #e2c27e;
+    }
+
+    section {
+      padding: 85px 7%;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: #c9a45c;
+      letter-spacing: 4px;
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-size: 35px;
+      margin-bottom: 20px;
+    }
+
+    .gold-line {
+      width: 65px;
+      height: 2px;
+      background: #c9a45c;
+      margin: 0 auto 25px;
+    }
+
+    .section-text {
+      color: #aaa;
+      max-width: 650px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    .identity {
+      background: #101010;
+    }
+
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+      margin-top: 40px;
+    }
+
+    .identity-card {
+      background: #151515;
+      border: 1px solid #302719;
+      padding: 35px 22px;
+    }
+
+    .identity-card h3 {
+      color: #d6b36a;
+      margin-bottom: 15px;
+    }
+
+    .identity-card p {
+      color: #aaa;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .contact {
+      background: #0d0d0d;
+    }
+
+    footer {
+      padding: 30px 15px;
+      text-align: center;
+      border-top: 1px solid #302719;
+      color: #777;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      section {
+        padding: 65px 6%;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header class="header">
-    <a href="#inicio" class="logo">
-        <span class="crown">♛</span>
-        <span class="brand-name">VAPOR STREET <strong>505</strong></span>
-    </a>
+  <header>
+    <div class="logo">VAPOR STREET 505</div>
 
     <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#identidad">Identidad</a>
-        <a href="#contacto">Contacto</a>
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#identidad">Identidad</a>
+      <a href="#contacto">Contacto</a>
     </nav>
-</header>
+  </header>
 
-<main>
+  <main>
 
     <section class="hero" id="inicio">
-        <div class="hero-content">
-            <p class="subtitle">ESTILO · IDENTIDAD · DISTINCIÓN</p>
+      <small>IDENTIDAD · ESTILO · VISIÓN</small>
 
-            <h1>VAPOR STREET<br><span>505</span></h1>
+      <h1>VAPOR STREET <span>505</span></h1>
 
-            <div class="gold-line"></div>
+      <p>
+        Una identidad construida con carácter,
+        personalidad y visión. Cada detalle representa
+        una forma distinta de expresar el estilo.
+      </p>
 
-            <p class="description">
-                Una identidad creada para destacar.
-                Elegancia en cada detalle.
-            </p>
+      <a href="#nosotros" class="gold-button">
+        CONÓCENOS
+      </a>
+    </section>
 
-            <a href="#nosotros" class="gold-button">
-                DESCUBRIR NUESTRA HISTORIA
-            </a>
+    <section id="nosotros">
+      <p class="subtitle">NUESTRA HISTORIA</p>
+
+      <h2>Más que un <span>nombre</span></h2>
+
+      <div class="gold-line"></div>
+
+      <p class="section-text">
+        Vapor Street 505 representa una visión,
+        una identidad y el deseo de construir algo
+        diferente. Una marca con personalidad propia,
+        atención al detalle y una estética que habla por sí sola.
+      </p>
+    </section>
+
+    <section class="identity" id="identidad">
+      <p class="subtitle">LO QUE NOS DEFINE</p>
+
+      <h2>Nuestra <span>identidad</span></h2>
+
+      <div class="gold-line"></div>
+
+      <div class="identity-grid">
+
+        <div class="identity-card">
+          <h3>ESTILO</h3>
+          <p>
+            Una estética elegante, moderna
+            y reconocible.
+          </p>
         </div>
 
-        <div class="hero-number">505</div>
-    </section>
-
-    <section class="about section" id="nosotros">
-        <p class="subtitle">NUESTRA HISTORIA</p>
-
-        <h2>
-            Una visión.<br>
-            <span>Una identidad.</span>
-        </h2>
-
-        <div class="gold-line"></div>
-
-        <p class="section-text">
-            Vapor Street 505 nace de una visión de emprendimiento,
-            dedicación y crecimiento.
-        </p>
-
-        <p class="section-text">
-            Creemos en construir algo propio, cuidar cada detalle
-            y avanzar con determinación.
-        </p>
-    </section>
-
-    <section class="identity section" id="identidad">
-        <p class="subtitle">NUESTRA ESENCIA</p>
-
-        <h2>Más que un nombre.</h2>
-
-        <div class="identity-grid">
-
-            <article class="identity-card">
-                <span>01</span>
-                <h3>VISIÓN</h3>
-                <p>Mirar hacia adelante y construir nuevas oportunidades.</p>
-            </article>
-
-            <article class="identity-card">
-                <span>02</span>
-                <h3>CARÁCTER</h3>
-                <p>Una identidad con personalidad y propósito.</p>
-            </article>
-
-            <article class="identity-card">
-                <span>03</span>
-                <h3>EVOLUCIÓN</h3>
-                <p>Cada comienzo es una oportunidad para crecer.</p>
-            </article>
-
+        <div class="identity-card">
+          <h3>VISIÓN</h3>
+          <p>
+            Construir una marca con propósito,
+            personalidad y proyección.
+          </p>
         </div>
+
+        <div class="identity-card">
+          <h3>IDENTIDAD</h3>
+          <p>
+            Cada detalle refleja nuestra esencia
+            y nuestra manera de hacer las cosas.
+          </p>
+        </div>
+
+      </div>
     </section>
 
-    <section class="contact section" id="contacto">
-        <p class="subtitle">VAPOR STREET 505</p>
+    <section class="contact" id="contacto">
+      <p class="subtitle">VAPOR STREET 505</p>
 
-        <h2>El comienzo de algo grande.</h2>
+      <h2>El comienzo de algo <span>grande</span></h2>
 
-        <div class="gold-line"></div>
+      <div class="gold-line"></div>
 
-        <p class="section-text">
-            Gracias por formar parte de nuestra historia.
-        </p>
+      <p class="section-text">
+        Gracias por formar parte de nuestra historia.
+        Esto es solo el comienzo.
+      </p>
     </section>
 
-</main>
+  </main>
 
-<footer>
-    <div class="footer-crown">♛</div>
+  <footer>
     <p>VAPOR STREET 505</p>
-    <span>ESTILO CON IDENTIDAD</span>
-    <p class="copyright">© 2026 · TODOS LOS DERECHOS RESERVADOS</p>
-</footer>
-
-<script src="./script.js"></script>
+    <p>IDENTIDAD · ESTILO · VISIÓN</p>
+    <p>© 2026 Vapor Street 505. Todos los derechos reservados.</p>
+  </footer>
 
 </body>
 </html>
