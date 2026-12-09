@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -22,6 +21,7 @@
 
     <nav>
         <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#identidad">Identidad</a>
         <a href="#contacto">Contacto</a>
@@ -43,12 +43,29 @@
                 Elegancia en cada detalle.
             </p>
 
-            <a href="#nosotros" class="gold-button">
-                DESCUBRIR NUESTRA HISTORIA
+            <a href="#catalogo" class="gold-button">
+                VER CATÁLOGO
             </a>
         </div>
 
         <div class="hero-number">505</div>
+    </section>
+
+    <section class="catalog section" id="catalogo">
+        <p class="subtitle">DISPONIBLES</p>
+
+        <h2>
+            Nuestro <span>Catálogo</span>
+        </h2>
+
+        <div class="gold-line"></div>
+
+        <p class="section-text">
+            Elige tu sabor favorito y pídelo directo por WhatsApp.
+        </p>
+
+        <!-- Aquí script.js inyecta automáticamente todas las tarjetas -->
+        <div id="catalogo-grid" class="grid-productos"></div>
     </section>
 
     <section class="about section" id="nosotros">
